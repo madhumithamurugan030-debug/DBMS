@@ -1,0 +1,73 @@
+CREATE DATABASE FRESHBASKET;
+
+USE FRESHBASKET;
+
+CREATE TABLE Category
+(
+    Category INT PRIMARY KEY,
+    CategoryName VARCHAR(50)
+);
+
+CREATE TABLE Product
+(
+    ProductID INT PRIMARY KEY,
+    ProductName VARCHAR(100),
+    Price DECIMAL(10,2),
+    Stock INT,
+    Category INT,
+    FOREIGN KEY (Category) REFERENCES Category(Category)
+);
+
+INSERT INTO Category VALUES
+(1,"FRUITS"),
+(2,"VEGETABLES"),
+(3,"GRAINS"),
+(4,"DAIRY"),
+(5,"BEVERAGES"),
+(6,"SNACKS");
+
+SELECT * FROM Category;
+
+INSERT INTO Product VALUES
+(101,"APPLE",180,30,1),
+(102,"BANANA",80,40,1),
+(103,"MANGO",150,25,1),
+
+(104,"TOMATO",90,40,2),
+(105,"CARROT",70,35,2),
+(106,"POTATO",60,45,2),
+
+(107,"RICE",180,40,3),
+(108,"WHEAT",120,35,3),
+(109,"OATS",250,25,3),
+
+(110,"MILK",70,40,4),
+(111,"CURD",80,35,4),
+(112,"CHEESE",250,20,4),
+
+(113,"FRUIT JUICE",150,30,5),
+(114,"SOFT DRINK",100,35,5),
+(115,"MINERAL WATER",50,50,5),
+
+(116,"CHIPS",100,40,6),
+(117,"BISCUITS",80,45,6),
+(118,"CHOCOLATE",150,30,6);
+
+SELECT * FROM Product;
+
+UPDATE Product
+SET Price=200,
+    Stock=35
+WHERE ProductID=101;
+
+SELECT * FROM Product
+WHERE ProductID=101;
+
+DELETE FROM Product
+WHERE ProductID=108;
+
+DELETE FROM Product
+WHERE Category=5;
+
+SELECT * FROM Product
+ORDER BY Category;
